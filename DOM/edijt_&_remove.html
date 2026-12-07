@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul class="language">
+        <li> java script</li>
+    </ul>
+    
+</body>
+<script> 
+    function add(lang){
+       const li= document.createElement('li');
+        li.innerHTML=`${lang}`
+        document.querySelector('.language').appendChild(li);
+
+    }
+    add("python");
+    //////OPTIMISED VERSION/////////////
+    function optiadd(lang) {
+       const li = document.createElement('li');
+       li.appendChild(document.createTextNode(lang));
+        document.querySelector('.language').appendChild(li);
+    }
+    optiadd("typescript");
+    /////EDIT/////////
+const sl=document.querySelector("li:nth-child(2)");
+const newli = document.createElement('li')
+newli.textContent="mojo"
+//textcontent and and .innerHTML donsame work
+sl.replaceWith(newli);
+////////another method
+const firstLang = document.querySelector("li:first-child")
+firstLang.outerHTML='<li>TYPESCRIOT</li>'
+///remove/////
+const lastlang = document.querySelector('li:last-child')
+lastlang.remove()
+
+
+
+
+</script>
+</html>
